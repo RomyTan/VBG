@@ -1,0 +1,1236 @@
+/* =========================================
+   BASE RESET
+========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+}
+
+/* =========================================
+   LAYOUT GRID (1440 WIDTH + 12 COLUMNS)
+========================================= */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 30px;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+.navbar {
+    background: #ffffff;
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.navbar-logo img {
+    height: 55px;
+}
+
+/* Menu area */
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 45px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+.navbar-menu li {
+    display: flex;
+    align-items: center; /* FIX: aligns Villas with Home/About/News */
+}
+
+.navbar-menu li a {
+    color: #222;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Dropdown basics */
+.dropdown {
+    position: relative;
+
+}
+
+/* Hover bridge: allows cursor to move down without dropping menu */
+.dropdown::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 25px;   /* invisible area */
+    background: transparent;
+}
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding-top: 2px; /* FIX: slight vertical alignment */
+}
+
+.arrow {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* Dropdown box */
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #fff;
+    width: 320px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.12);
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    list-style: none;
+    z-index: 10;
+}
+
+/* Show on hover */
+.dropdown:hover .dropdown-menu {
+    display: flex;
+}
+
+/* Dropdown items */
+.dropdown-menu li {
+    display: flex;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.point-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.dropdown-list {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, opacity .3s ease;
+}
+
+.dropdown-list.show {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* Hover highlight */
+.dropdown-menu li:hover {
+    background: #0D74FF !important;
+    color: #fff !important;
+}
+
+.dropdown-menu li:hover p,
+.dropdown-menu li:hover strong {
+    color: #fff !important;
+}
+
+/* FIX: icon becomes white on hover */
+.dropdown-menu li:hover .point-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+.btn-contact {
+    background: #A5C12C; /* Default color */
+    color: #fff;
+    padding: 11px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s ease;
+}
+
+.btn-contact:hover {
+    background: #82A004; /* Hover color */
+}
+
+.wa-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+/* Background Image */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 980px;
+    overflow: hidden;
+}
+
+.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay Box */
+.hero-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.65);  /* 65% transparent black */
+    padding: 50px 60px;
+    border-radius: 36px;
+    text-align: center;
+    color: #fff;
+}
+
+/* Main Title */
+.hero-overlay h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 20px 0;
+    color: #fff;
+}
+
+/* Highlight Words */
+.highlight-orange {
+    color: #FF9800;
+}
+
+.highlight-green {
+    color: #A5C12C;
+}
+
+/* Subtitle */
+.hero-subtitle {
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: #fff;
+    line-height: 1.4;
+}
+
+/* Buttons Row */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Blue Button */
+.btn-blue {
+    background: #008DF2;
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-blue:hover {
+    background: #0075C9;
+}
+
+/* Green Button */
+.btn-green {
+    background: #A5C12C;
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-green:hover {
+    background: #82A004;
+}
+
+/* =========================================
+   SCROLL MOUSE ICON
+========================================= */
+
+.scroll-mouse {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    animation: mouseFade 2s ease-out infinite;
+}
+
+.scroll-mouse img {
+    width: 36px;
+    height: auto;
+    animation: mouseMove 1.6s ease-in-out infinite;
+}
+
+/* Fade + slight breathing */
+@keyframes mouseFade {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+}
+
+/* Move up and down */
+@keyframes mouseMove {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* =========================================
+   VILLAS SECTION
+========================================= */
+
+.villas-section {
+    position: relative;
+    padding: 80px 0 90px 0;
+    color: #fff;
+    overflow: hidden;
+}
+
+.villas-bg {
+    position: absolute;
+    inset: 0;
+    background: url("/vbg/public/assets/img/VBG_BG_02.png") center top / cover no-repeat;
+    z-index: -1;
+}
+
+.villas-inner {
+    position: relative;
+}
+
+/* Title + divider */
+.villas-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.villas-header h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #000000;
+    margin: 0 0 16px 0;
+}
+
+.villas-divider {
+    width: 78px;
+    height: 8px;
+    background: #008DF2;
+    border-radius: 999px;
+    margin: 0 auto;
+}
+
+/* Filter row */
+.villas-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+.guest-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #222;
+    background: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.guest-label img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Guests dropdown */
+.guest-dropdown {
+    position: relative;
+}
+
+.guest-select {
+    background: #ffffff;
+    border: 2px solid #A8A8A8;
+    border-radius: 8px;
+    padding: 10px 18px;
+    min-width: 150px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.guest-select span {
+    color: #333;
+}
+
+/* Dropdown list */
+.guest-options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    min-width: 190px;
+    display: none;
+    z-index: 5;
+}
+
+.guest-dropdown:hover .guest-options {
+    display: block;
+}
+
+.guest-options li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+}
+
+.guest-options li img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+}
+
+.guest-options li:hover {
+    background: #008DF2;
+    color: #ffffff;
+}
+
+.guest-options li:hover img {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+}
+
+.guest-select {
+    position: relative;
+    padding-right: 40px; /* space for arrow */
+}
+
+.guest-select::after {
+    content: "▾";
+    font-size: 14px;
+    color: #555;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Active option is blue background */
+.active-option {
+    background: #008DF2 !important;
+    color: #ffffff !important;
+}
+
+/* Ensure the checkmark turns white too */
+.active-option img {
+    filter: brightness(0) invert(1) !important;
+    opacity: 1 !important;
+}
+
+
+.active-option img {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+}
+
+/* Check now button */
+.btn-check-now {
+    background: #86A600;
+    color: #ffffff;
+    border: none;
+    padding: 10px 46px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+.btn-check-now:hover {
+    background: #82A004;
+}
+
+/* Villa cards */
+.villa-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.villa-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 4px solid #ffffff;
+    width: 360px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+.villa-image img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.villa-content {
+    padding: 18px 22px 22px;
+    color: #222;
+}
+
+.villa-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Stars */
+.villa-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.villa-stars img {
+    width: 30px;
+    height: 30px;
+    filter: grayscale(1) brightness(1.8);
+    opacity: 0.4;        /* bintang default: abu-abu terang */
+}
+
+/* bintang aktif (sesuai rating) */
+.villa-stars img.active {
+    filter: none;
+    opacity: 1;          /* full color FBB041 dari SVG */
+}
+
+
+/* Points list */
+.villa-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+}
+
+.villa-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #444;
+}
+
+.villa-points img {
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+}
+
+/* More info button inside card */
+.villa-more {
+    display: inline-block;
+    margin-top: 4px;
+    text-align: center;
+}
+
+
+
+.btn-blue:hover {
+    background: #0075C9;
+}
+
+/* Our Partners button */
+.partners-wrap {
+    text-align: center;
+}
+
+.btn-partners {
+    display: inline-block;
+    padding: 12px 40px;
+    border-radius: 10px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    background: transparent;
+}
+
+/* =========================================
+   LOCATION SECTION
+========================================= */
+
+.location-section {
+    background: #E5F4FF; /* light blue like design */
+    padding: 80px 0;
+}
+
+.location-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Title & divider (same style as previous) */
+.location-text h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    color: #111;
+}
+
+.section-divider {
+    width: 78px;
+    height: 8px;
+    background: #008DF2;
+    border-radius: 999px;
+    margin-bottom: 30px;
+}
+
+/* Address text */
+.location-address {
+    margin: 0 0 30px 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222;
+}
+
+/* Points */
+.location-points {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    color: #222;
+}
+
+.location-item img {
+    width: 40px;
+    height: 40px;
+}
+
+.location-item strong {
+    font-weight: 700;
+}
+
+.location-item span {
+    color: #555;
+}
+
+/* Map card */
+.location-map-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+}
+
+.location-map-inner {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.location-map-inner iframe {
+    width: 100%;
+    height: 420px;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .location-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .location-map-card {
+        order: -1; /* map on top for tablet/mobile if you prefer, remove if not wanted */
+    }
+}
+
+@media (max-width: 600px) {
+    .location-section {
+        padding: 60px 0;
+    }
+
+    .location-map-inner iframe {
+        height: 320px;
+    }
+}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+
+.testimonials-section {
+    position: relative;
+    padding: 120px 0 260px;   /* lebih tinggi, BG kelihatan lebih besar */
+    min-height: 600px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.testimonials-bg {
+    position: absolute;
+    inset: 0;
+    background: url("/vbg/public/assets/img/testimonialBG.jpg") center center / cover no-repeat;
+    filter: brightness(0.6);
+    z-index: -1;
+}
+
+.section-title-center {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    color: #ffffff;
+}
+
+.testimonials-inner .section-divider {
+    margin: 0 auto 40px auto;
+}
+
+/* Card */
+.testimonial-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.5fr;
+    border-radius: 24px;
+    border: 4px solid #ffffff;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Left side */
+.testimonial-left {
+    background: #008DF2;
+    padding: 40px 36px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial-left-content {
+    text-align: center;
+}
+
+.testimonial-handshake {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+}
+
+.testimonial-left h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.testimonial-left p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Right side */
+.testimonial-right {
+    position: relative;
+    padding: 50px 70px 40px;
+    color: #444;
+    background: #ffffff;
+}
+
+.testimonial-quote-bg {
+    position: absolute;
+    right: 60px;
+    top: 40px;
+    width: 160px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.testimonial-text {
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 40px 0 30px;
+}
+
+.testimonial-name {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Dots */
+.testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.testimonial-dot {
+    width: 22px;
+    height: 4px;
+    border-radius: 999px;
+    border: none;
+    background: #cfd4e0;
+    cursor: pointer;
+}
+
+.testimonial-dot.active {
+    background: #008DF2;
+}
+
+/* =========================================
+   LATEST NEWS
+========================================= */
+
+.news-section {
+    position: relative;
+    background: #E5F4FF;
+    padding: 0 0 90px;
+}
+
+.news-inner {
+    position: relative;
+    padding-top: 80px;      /* space untuk kompensasi overlap */
+}
+
+/* Geser judul + divider ke atas, tanpa mempengaruhi flow */
+.news-title,
+.news-divider {
+    transform: translateY(-220px);
+}
+    
+/* Title overlaps darker background above */
+.news-title {
+    margin-top: -120px; /* pulls title up over testimonial bg */
+    color: #ffffff;
+}
+
+.news-divider {
+    margin: 0 auto 40px auto;
+}
+
+/* Cards layout */
+.news-cards {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+    justify-content: space-between;
+    transform: translateY(-180px);  /* ⬅ naikkan kartu-kartu */
+}
+
+/* Feature (kartu besar) ± 50% lebar container */
+.news-card-feature {
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+    flex: 0 0 50%;
+}
+
+.news-feature-image {
+    position: relative;
+}
+
+.news-feature-image img {
+    width: 100%;
+    height: 420px;          /* mendekati 708x420 */
+    object-fit: cover;
+    display: block;
+}
+
+/* Bottom rectangle 80% black sebagai background text */
+.news-feature-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;                /* tinggi bar bawah */
+    background: rgba(0,0,0,0.8);
+}
+
+.news-feature-content {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 24px;                 /* jarak vertikal dari bawah bar */
+    color: #ffffff;
+    display: flex;
+    align-items: center;          /* center secara vertikal dengan tombol */
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* kolom teks: tanggal di atas, judul di bawah */
+.news-feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.news-date {
+    font-size: 14px;
+    opacity: 0.85;
+    margin: 0 0 4px 0;
+}
+
+.news-feature-title,
+.news-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.btn-news-read {
+    background: #A5C12C;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-news-read:hover {
+    background: #82A004;
+}
+
+.news-card-small {
+    background: transparent;             /* transparan */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;                    /* buang shadow tebal */
+    flex: 0 0 24%;
+}
+
+/* gambar kira-kira 350x226 */
+.news-image img {
+    width: 100%;
+    height: 226px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-content {
+    padding: 16px 18px 20px;
+    color: #333;
+    background: rgba(255,255,255,0.92);  /* putih transparan tipis */
+    border-radius: 0 0 24px 24px;
+}
+
+.news-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 6px 0 8px 0;
+}
+
+.news-content p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .testimonial-card {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-right {
+        padding: 40px 30px 30px;
+    }
+
+    .news-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card-feature {
+        order: -1;
+    }
+
+    .news-title {
+        margin-top: -40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonials-section {
+        padding: 60px 0 120px;
+    }
+
+    .testimonial-text {
+        font-size: 16px;
+        margin: 30px 0 20px;
+    }
+
+    .news-section {
+        padding-bottom: 70px;
+    }
+
+    .news-feature-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .news-feature-title {
+        max-width: 100%;
+    }
+
+    .btn-news-read {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 992px) {
+    .news-cards {
+        flex-direction: column;
+    }
+
+    .news-card-feature,
+    .news-card-small {
+        flex: 1 1 auto;
+    }
+
+    .news-inner {
+        padding-top: 60px;
+    }
+
+    .news-title,
+    .news-divider {
+        transform: translateY(-40px);
+    }
+}
+
+/* =========================================
+   CTA
+========================================= */
+
+.cta-section {
+    position: relative;
+    margin-top: -60px;          /* overlap ke atas News section */
+    z-index: 3;
+}
+
+.cta-banner {
+    background: #008DF2;        /* plain blue */
+    border-radius: 20px;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.cta-text {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    max-width: 70%;
+}
+
+.btn-cta-contact {
+    background: #A5C12C;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.btn-cta-contact:hover {
+    background: #82A004;
+}
+
+.cta-wa-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: #2A2A2A;
+    color: #ffffff;
+    padding: 90px 0 30px;
+    margin-top: -40px;          /* tarik sedikit ke atas supaya CTA seolah di tengah News & Footer */
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+
+.footer-logo img {
+    height: 60px;
+    margin-bottom: 18px;
+}
+
+.footer-address p {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+}
+
+.footer-social {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.footer-social a:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.footer-links span {
+    opacity: 0.6;
+}
+
+/* Responsive CTA & footer */
+
+@media (max-width: 992px) {
+    .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cta-text {
+        max-width: 100%;
+        font-size: 20px;
+    }
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .btn-cta-contact {
+        width: 100%;
+        justify-content: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
